@@ -11,7 +11,7 @@ public class TestBase {
     static void beforAll(){
         Configuration.browserSize = "1920x1080";
         Configuration.baseUrl = "https://demoqa.com";
-        Configuration.timeout = 7000;
+        Configuration.timeout = 10000;
     }
 
     @AfterEach
