@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.appear;
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Condition.cssValue;
 import static com.codeborne.selenide.Selenide.$;
@@ -20,7 +21,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $("#firstName").setValue("Artyom");
         $("#lastName").setValue("Churkin");
         $("#userEmail").setValue("Artyom76@gmail.com");
-        $("#gender-radio-1").click();
+        $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("8920111111");
         $("#dateOfBirthInput").click();
 
@@ -36,7 +37,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
 
         $("#subjectsInput").setValue("Physics").pressEnter();
-        $("#hobbies-checkbox-3").click();
+        $("#hobbiesWrapper").$(byText("Music")).click();
         $("#uploadPicture").uploadFromClasspath("img/123.png");
         $("#currentAddress").setValue("Yaroslavl");
         $("#state").click();
@@ -47,8 +48,17 @@ public class AutomationPracticeFormTests extends TestBase {
 
         $(".modal-dialog").should(appear);
         $("[id=example-modal-sizes-title-lg]").shouldHave(text("Thanks for submitting the form"));
-        $(".table-responsive").shouldHave(text("Artyom Churkin"), text("Artyom76@gmail.com"), text("Male"), text("8920111111"),
-                text("03 December 1989"), text("Physics"), text("Musuc"), text("123.png"), text("Yaroslavl"), text("NCR"), text("Delhi"));
+        $(".table-responsive").shouldHave(text("Artyom Churkin"));
+        $(".table-responsive").shouldHave(text("Artyom76@gmail.com"));
+        $(".table-responsive").shouldHave(text("Male"));
+        $(".table-responsive").shouldHave(text("8920111111"));
+        $(".table-responsive").shouldHave(text("03 December,1989"));
+        $(".table-responsive").shouldHave(text("Physics"));
+        $(".table-responsive").shouldHave(text("Music"));
+        $(".table-responsive").shouldHave(text("123.png"));
+        $(".table-responsive").shouldHave(text("Yaroslavl"));
+        $(".table-responsive").shouldHave(text("NCR Delhi"));
+
 
         $("#closeLargeModal").click();
     }
@@ -60,7 +70,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $("#firstName").setValue("Artyom");
         $("#lastName").setValue("Churkin");
         $("#userEmail").setValue("Artyom76@gmail.com");
-        $("#gender-radio-1").click();
+        $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("8920111111");
         $("#submit").click();
         $("#closeLargeModal").click();
@@ -81,7 +91,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $("#firstName").setValue("Artyom");
         $("#lastName").setValue("Churkin");
         $("#userEmail").setValue("Artyom76gmail.com"); // Невалидный адрес почты
-        $("#gender-radio-1").click();
+        $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("8920111111");
         $("#dateOfBirthInput").click();
 
@@ -90,7 +100,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
 
         $("#subjectsInput").setValue("Physics").pressEnter();
-        $("#hobbies-checkbox-3").click();
+        $("#hobbiesWrapper").$(byText("Music")).click();
         $("#uploadPicture").uploadFromClasspath("img/123.png");
         $("#currentAddress").setValue("Yaroslavl");
         $("#state").click();
@@ -110,7 +120,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $("#firstName").setValue("Artyom");
         $("#lastName").setValue("Churkin");
         $("#userEmail").setValue("Artyom76@gmail.com");
-        $("#gender-radio-1").click();
+        $("#genterWrapper").$(byText("Male")).click();
         $("#userNumber").setValue("ыуа234ап");  // Невалидный номер
         $("#dateOfBirthInput").click();
 
@@ -119,7 +129,7 @@ public class AutomationPracticeFormTests extends TestBase {
         $(".react-datepicker__day.react-datepicker__day--003:not(.react-datepicker__day--outside-month)").click();
 
         $("#subjectsInput").setValue("Physics").pressEnter();
-        $("#hobbies-checkbox-3").click();
+        $("#hobbiesWrapper").$(byText("Music")).click();
         $("#uploadPicture").uploadFromClasspath("img/123.png");
         $("#currentAddress").setValue("Yaroslavl");
         $("#state").click();
